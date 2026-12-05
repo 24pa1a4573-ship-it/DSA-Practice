@@ -1,0 +1,108 @@
+// You are given two arrays a
+//  and b
+//  both of length n
+// .
+
+// You will merge†
+//  these arrays forming another array c
+//  of length 2⋅n
+// . You have to find the maximum length of a subarray consisting of equal values across all arrays c
+//  that could be obtained.
+
+// †
+//  A merge of two arrays results in an array c
+//  composed by successively taking the first element of either array (as long as that array is nonempty) and removing it. After this step, the element is appended to the back of c
+// . We repeat this operation as long as we can (i.e. at least one array is nonempty).
+
+// Input
+// Each test contains multiple test cases. The first line of input contains a single integer t
+//  (1≤t≤104
+// ) — the number of test cases. The description of test cases follows.
+
+// The first line of each test case contains a single integer n
+//  (1≤n≤2⋅105
+// ) — the length of the array a
+//  and b
+// .
+
+// The second line of each test case contains n
+//  integers a1,a2,…,an
+//  (1≤ai≤2⋅n
+// ) — the elements of array a
+// .
+
+// The third line of each test case contains n
+//  integers b1,b2,…,bn
+//  (1≤bi≤2⋅n
+// ) — the elements of array b
+// .
+
+// It is guaranteed that the sum of n
+//  across all test cases does not exceed 2⋅105
+// .
+
+// Output
+// For each test case, output the maximum length of a subarray consisting of equal values across all merges.
+
+// Example
+// InputCopy
+// 4
+// 1
+// 2
+// 2
+// 3
+// 1 2 3
+// 4 5 6
+// 2
+// 1 2
+// 2 1
+// 5
+// 1 2 2 2 2
+// 2 1 1 1 1
+// OutputCopy
+// 2
+// 1
+// 2
+// 5
+
+
+import java.util.*;
+public class Main{
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        while(t-->0){
+            int n=sc.nextInt();
+            int[] a = new int[n];
+            int[] b = new int[n];
+            for(int i=0;i<n;i++) a[i]=sc.nextInt();
+            for(int i=0;i<n;i++) b[i]=sc.nextInt();
+            
+            int[] a_arr = new int[2*n+1];
+            int[] b_arr = new int[2*n+1];
+            for(int i=0;i<n;i++){
+                int val=a[i];
+                int count=1;
+                while(i<n-1 && a[i]==a[i+1]){
+                    i++;
+                    count++;
+                }
+                a_arr[val]=Math.max(a_arr[val], count);
+            }
+            for(int i=0;i<n;i++){
+                int val=b[i];
+                int count=1;
+                while(i<n-1 && b[i]==b[i+1]){
+                    i++;
+                    count++;
+                }
+                b_arr[val]=Math.max(b_arr[val], count);
+            }
+            int ans=0;
+            for(int i=1;i<=2*n;i++){
+                ans=Math.max(ans, a_arr[i]+b_arr[i]);
+            }
+            System.out.println(ans);
+        }
+    }
+}
